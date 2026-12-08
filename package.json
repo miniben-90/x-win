@@ -1,33 +1,19 @@
 {
   "name": "@miniben90/x-win",
-  "description": "This package allows you to retrieve precise information about active and open windows on Windows, MacOS, and Linux. You can obtain the position, size, title, and other memory of windows.",
   "version": "1.6.0",
-  "main": "index.js",
-  "types": "index.d.ts",
-  "files": [
-    "index.d.ts",
-    "index.js",
-    "README.md",
-    "LICENSE"
+  "description": "This package allows you to retrieve precise information about active and open windows on Windows, MacOS, and Linux. You can obtain the position, size, title, and other memory of windows.",
+  "keywords": [
+    "active",
+    "active-window",
+    "current",
+    "list",
+    "open",
+    "position",
+    "title",
+    "window",
+    "windows"
   ],
-  "napi": {
-    "binaryName": "x-win",
-    "targets": [
-      "x86_64-apple-darwin",
-      "aarch64-apple-darwin",
-      "x86_64-unknown-linux-gnu",
-      "aarch64-unknown-linux-gnu",
-      "x86_64-unknown-linux-musl",
-      "i686-pc-windows-msvc",
-      "x86_64-pc-windows-msvc",
-      "aarch64-pc-windows-msvc",
-      "universal-apple-darwin"
-    ]
-  },
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org/",
-    "access": "public"
-  },
+  "license": "MIT",
   "author": {
     "name": "BENKHADRA Hocine",
     "email": "contact@benkhadra.com",
@@ -37,81 +23,26 @@
     "type": "git",
     "url": "git+https://github.com/miniben-90/x-win.git"
   },
-  "license": "MIT",
-  "keywords": [
-    "active",
-    "window",
-    "windows",
-    "active-window",
-    "active",
-    "current",
-    "position",
-    "title",
-    "list",
-    "open"
+  "files": [
+    "index.d.ts",
+    "index.js",
+    "README.md",
+    "LICENSE"
   ],
-  "devDependencies": {
-    "@emnapi/core": "^1.11.1",
-    "@emnapi/runtime": "^1.11.1",
-    "@napi-rs/cli": "^3.7.2",
-    "@oxc-node/core": "^0.1.0",
-    "@taplo/cli": "^0.7.0",
-    "@tybys/wasm-util": "^0.10.3",
-    "@types/node": "^26.1.2",
-    "ava": "^8.0.1",
-    "chalk": "^5.6.2",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "npm-run-all2": "^9.0.2",
-    "oxlint": "^1.71.0",
-    "prettier": "^3.8.4",
-    "tinybench": "^6.0.2",
-    "typescript": "^7.0.2"
-  },
-  "lint-staged": {
-    "*.@(js|ts|tsx)": [
-      "oxlint --fix"
-    ],
-    "*.@(js|ts|tsx|yml|yaml|md|json)": [
-      "prettier --write"
-    ],
-    "*.toml": [
-      "taplo format"
-    ]
-  },
-  "ava": {
-    "extensions": [
-      "ts"
-    ],
-    "workerThreads": false,
-    "timeout": "3m",
-    "failFast": true,
-    "environmentVariables": {
-      "OXC_TSCONFIG_PATH": "./__test__/tsconfig.json"
-    },
-    "nodeArguments": [
-      "--import",
-      "@oxc-node/core/register"
-    ]
-  },
-  "engines": {
-    "node": ">= 10.16.0 < 11 || >= 11.8.0 < 12 || >= 12.0.0"
-  },
-  "prettier": {
-    "printWidth": 120,
-    "semi": false,
-    "trailingComma": "all",
-    "singleQuote": true,
-    "arrowParens": "always"
+  "main": "index.js",
+  "types": "index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "artifacts": "napi artifacts",
     "bench": "node --import @oxc-node/core/register benchmark/bench.ts",
     "build": "napi build --platform --release",
     "build:debug": "napi build --platform",
-    "format": "run-p format:prettier format:rs format:toml",
+    "format": "run-p format:oxfmt format:rs format:prettier",
     "format:prettier": "prettier . -w",
-    "format:toml": "taplo format",
+    "format:oxfmt": "oxfmt",
     "format:rs": "cargo fmt",
     "lint": "oxlint .",
     "prepublishOnly": "napi prepublish -t npm --no-gh-release",
@@ -128,5 +59,71 @@
     "checkall": "yarn format && yarn lint && yarn clippy && yarn fmt",
     "universalize": "napi universalize"
   },
-  "packageManager": "yarn@4.18.1"
+  "devDependencies": {
+    "@emnapi/core": "^2.0.0-alpha.5",
+    "@emnapi/runtime": "^2.0.0-alpha.5",
+    "@napi-rs/cli": "^3.9.1",
+    "@napi-rs/wasm-runtime": "^1.2.4",
+    "@oxc-node/core": "^1.0.0",
+    "@tybys/wasm-util": "^0.10.4",
+    "ava": "^8.0.1",
+    "chalk": "^6.0.0",
+    "emnapi": "^2.0.0-alpha.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.5.1",
+    "npm-run-all2": "^9.0.3",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.83.0",
+    "prettier": "^3.9.6",
+    "tinybench": "^6.2.0",
+    "typescript": "^7.0.2"
+  },
+  "lint-staged": {
+    "*.@(js|ts|tsx)": [
+      "oxlint --fix"
+    ],
+    "*.@(js|ts|tsx|yml|yaml|md|json)": [
+      "prettier --write"
+    ]
+  },
+  "napi": {
+    "binaryName": "x-win",
+    "targets": [
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "i686-pc-windows-msvc",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc",
+      "universal-apple-darwin"
+    ]
+  },
+  "prettier": {
+    "arrowParens": "always",
+    "printWidth": 120,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
+  "ava": {
+    "environmentVariables": {
+      "OXC_TSCONFIG_PATH": "./__test__/tsconfig.json"
+    },
+    "extensions": [
+      "ts"
+    ],
+    "failFast": true,
+    "nodeArguments": [
+      "--import",
+      "@oxc-node/core/register"
+    ],
+    "timeout": "3m",
+    "workerThreads": false
+  },
+  "engines": {
+    "node": ">= 10.16.0 < 11 || >= 11.8.0 < 12 || >= 12.0.0"
+  },
+  "packageManager": "yarn@4.19.0"
 }

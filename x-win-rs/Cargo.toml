@@ -1,24 +1,24 @@
 [package]
-authors      = ["BENKHADRA Hocine <miniben90@hotmail.com>"]
-description  = "This package allows you to retrieve precise information about active and open windows on Windows, MacOS, and Linux. You can obtain the position, size, title, and other memory of windows."
-edition      = "2021"
-keywords     = ["window", "active", "current", "position", "open"]
-license      = "MIT"
-name         = "x-win"
-repository   = "https://github.com/miniben-90/x-win/tree/main/x-win-rs"
+authors = ["BENKHADRA Hocine <miniben90@hotmail.com>"]
+description = "This package allows you to retrieve precise information about active and open windows on Windows, MacOS, and Linux. You can obtain the position, size, title, and other memory of windows."
+edition = "2021"
+keywords = ["window", "active", "current", "position", "open"]
+license = "MIT"
+name = "x-win"
+repository = "https://github.com/miniben-90/x-win/tree/main/x-win-rs"
 rust-version = "1.60.0"
-version      = "0.0.0"
+version = "0.0.0"
 
 [lib]
 name = "x_win"
 path = "src/lib.rs"
 
 [features]
-default          = []
+default = []
 macos_permission = []
 
 [dependencies]
-base64    = { version = "0.23.1" }
+base64 = { version = "0.23.1" }
 once_cell = { version = "1.21.4" }
 
 [target.'cfg(target_os = "windows")'.dependencies]
@@ -44,16 +44,16 @@ windows = { version = "0.101.0", features = [
 ] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-image      = { version = "0.25.10" }
-serde_json = { version = "1.0.154" }
-x11        = { version = "2.21.0", features = ["xlib"], optional = true }
-zbus       = { version = "6.6.0" }
+image = { version = "0.25.10" }
+serde_json = { version = "1.0.157" }
+x11 = { version = "2.21.0", features = ["xlib"], optional = true }
+zbus = { version = "6.6.0" }
 
 [target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
 xcb = { version = "1.7.1", features = ["dl"] }
 
 [target.'cfg(all(target_os = "linux", not(target_env = "musl")))'.dependencies]
-xcb = { version = "1.7.0" }
+xcb = { version = "1.7.1" }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = { version = "0.6.2" }
@@ -76,5 +76,5 @@ objc2-foundation = { version = "0.3.2", features = [
 ] }
 
 [profile.release]
-lto   = true
+lto = true
 panic = "abort"

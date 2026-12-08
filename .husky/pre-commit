@@ -1,3 +1,6 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
 cd x-win-rs
 cargo fmt -- --check
 cargo clippy --all-features -- -D warnings
@@ -8,3 +11,4 @@ cargo clippy --all-features -- -D warnings
 yarn test
 yarn lint
 yarn format
+yarn lint-staged
