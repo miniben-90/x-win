@@ -1,3 +1,5 @@
+// prettier-ignore
+/* eslint-disable */
 import { Bench, type Task, type HookMode } from 'tinybench'
 import { activeWindow, activeWindowAsync } from '../index.js'
 import { activeWindow as activeWindowwOld, activeWindowAsync as activeWindowAsyncOld } from '@miniben90/x-win'
