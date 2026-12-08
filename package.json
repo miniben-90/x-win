@@ -51,21 +51,22 @@
     "open"
   ],
   "devDependencies": {
-    "@emnapi/core": "^1.11.1",
-    "@emnapi/runtime": "^1.11.1",
-    "@napi-rs/cli": "^3.7.2",
-    "@oxc-node/core": "^0.1.0",
-    "@taplo/cli": "^0.7.0",
-    "@tybys/wasm-util": "^0.10.3",
-    "@types/node": "^26.1.2",
+    "@emnapi/core": "^2.0.0-alpha.5",
+    "@emnapi/runtime": "^2.0.0-alpha.5",
+    "@napi-rs/cli": "^3.9.1",
+    "@napi-rs/wasm-runtime": "^1.2.4",
+    "@oxc-node/core": "^1.0.0",
+    "@tybys/wasm-util": "^0.10.4",
     "ava": "^8.0.1",
-    "chalk": "^5.6.2",
+    "chalk": "^6.0.0",
+    "emnapi": "^2.0.0-alpha.5",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "npm-run-all2": "^9.0.2",
-    "oxlint": "^1.71.0",
-    "prettier": "^3.8.4",
-    "tinybench": "^6.0.2",
+    "lint-staged": "^17.5.1",
+    "npm-run-all2": "^9.0.3",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.83.0",
+    "prettier": "^3.9.6",
+    "tinybench": "^6.2.0",
     "typescript": "^7.0.2"
   },
   "lint-staged": {
@@ -74,9 +75,6 @@
     ],
     "*.@(js|ts|tsx|yml|yaml|md|json)": [
       "prettier --write"
-    ],
-    "*.toml": [
-      "taplo format"
     ]
   },
   "ava": {
@@ -109,9 +107,9 @@
     "bench": "node --import @oxc-node/core/register benchmark/bench.ts",
     "build": "napi build --platform --release",
     "build:debug": "napi build --platform",
-    "format": "run-p format:prettier format:rs format:toml",
+    "format": "run-p format:oxfmt format:rs format:prettier",
     "format:prettier": "prettier . -w",
-    "format:toml": "taplo format",
+    "format:oxfmt": "oxfmt",
     "format:rs": "cargo fmt",
     "lint": "oxlint .",
     "prepublishOnly": "napi prepublish -t npm --no-gh-release",
@@ -128,5 +126,5 @@
     "checkall": "yarn format && yarn lint && yarn clippy && yarn fmt",
     "universalize": "napi universalize"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
